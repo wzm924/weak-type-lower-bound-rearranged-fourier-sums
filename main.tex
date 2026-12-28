@@ -1,0 +1,924 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,txfonts,indentfirst}
+\usepackage[a4paper,textwidth=15cm,textheight=24.2cm,centering,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,linktoc=all,hyperfootnotes=false]{hyperref}
+\setcounter{tocdepth}{2}
+\pagestyle{myheadings}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf1}
+\newcommand{\PR}{\mathbb P}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\weak}{2,\infty}
+\hypersetup{pdftitle={A weak-type lower bound for rearranged Fourier sums},
+pdfsubject={Maximal sums, rearrangement multipliers and fixed-height jumps}}
+\title{\bfseries A weak-type lower bound for rearranged Fourier sums}
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\hypersetup{pdfauthor={Ziming Wang}}
+\markboth{\normalfont\footnotesize\scshape Ziming Wang}
+{\normalfont\footnotesize\scshape A weak-type lower bound for rearranged Fourier sums}
+\begin{document}
+\maketitle
+\vspace{-2.8em}
+\begingroup
+\renewcommand\thefootnote{}
+\footnotetext{2020 \textit{Mathematics Subject Classification}.
+Primary 42A20. Secondary 42A61, 42B25, 42C15.\par
+\textit{Key words and phrases.} Rearranged Fourier series, maximal partial
+sums, weak type, Weyl multipliers, jump inequalities.}
+\endgroup
+\begin{abstract}
+For every $N\ge2$ there is a permutation of the first $N$ positive frequencies
+for which the maximal partial sum of a trigonometric polynomial of unit $L^2$ norm
+exceeds $c\log N/\sqrt{\log\log(10N)}$ on at least half of the circle.
+This disproves the weak $L^2$ bound proposed in Karagulyan's Remark~1.2 \cite{K}.
+It follows that every nondecreasing Weyl multiplier for convergence almost everywhere
+under rearrangement dominates $\log^2 N/\log\log(10N)$. We also obtain a lower bound
+for fixed-height jumps of multi-frequency projections. The construction uses
+independent binary matrices to place peaks from several scales at one height.
+We prove a matching upper bound within this model on the product torus.
+\end{abstract}
+{\small\tableofcontents}
+
+\section{Introduction}
+\subsection{Background and motivation}
+Let $\T=\R/\Z$ have normalized Haar measure and write $e(x)=\exp(2\pi i x)$.
+For a permutation $\sigma$ of $\{1,\ldots,N\}$ consider
+$$
+T_{\sigma,N} f(x)=\max_{1\le b\le N}
+\left|\sum_{j=1}^b\widehat f(\sigma(j))e(\sigma(j)x)\right|,
+\quad
+\widehat f(k)=\int_{\T} f(x)e(-kx)\dd x .
+$$
+How large can this maximal function be on a set of fixed positive measure when
+$\|f\|_2=1$? Karagulyan \cite[Theorem~1.1]{K} proved that the largest
+$L^2$ operator norm among these permutations has order $\log N$.
+His Corollary~1.1 gives a weak $L^2$ lower bound of order $\sqrt{\log N}$.
+In \cite[p.~1708, Remark~1.2]{K} he asks whether this last order is also
+an upper bound for all permutations. We give a negative answer.
+
+The loss in passing from a second moment to a single level can already be
+seen in a two-dimensional sum ordered by slope. Let $L$ be the squared norm
+of the sum. For each small $x>0$ in a suitable range the maximal partial sum
+has size comparable to $L/x$ on a $y$-arc of length $x/2$.
+Each dyadic interval in $x$ contributes order $L^2$ to the second moment
+on these arcs. At any one height $\lambda$, however, the area of the part with
+$L/x>\lambda$ is at most $C(L/\lambda)^2$, independently of the number of scales.
+
+We multiply the sum by a function $H_x$ of auxiliary variables such that
+$\E|H_x|^2=1$ for every $x$. On the $k$th interval we want $|H_x|$ to reach
+a height proportional to $x$ with probability comparable to the inverse square
+of that height. The product then contributes comparable amounts to the
+distribution function at the same threshold on all the intervals.
+A binary bilinear form realizes this distribution through its nullity.
+To return to the circle we need a further property. Each auxiliary Fourier
+index determines a single frequency shift in $x$. This allows us to keep
+the ordering by slope after truncation.
+
+The use of slopes is related to the directional construction in \cite{K}.
+A different use of auxiliary phases occurs in Wang \cite[Section~5]{Wang},
+where the aim is a lower bound for equal coefficients. Theorem~1.2 there
+gives an $L^1$ lower bound of order $(\log N)^{1/4}$ after normalization.
+Here we allow arbitrary coefficients of unit square sum and control the
+distribution of the partial sums.
+
+\subsection{Main results}
+Set
+$$
+ G(N)=\frac{\log N}{\sqrt{\log\log(10N)}},\quad
+ W(N)=\max_\sigma\|T_{\sigma,N}\|_{L^2\to L^{\weak}} .
+$$
+Here $\|F\|_{\weak}=\sup_{\lambda>0}\lambda|\{|F|>\lambda\}|^{1/2}$.
+By Parseval's identity we can equivalently take the supremum over
+coefficient vectors of Euclidean norm one. When the coefficients are
+indexed by position we write $a_j=\widehat f(\sigma(j))$.
+
+\begin{theorem}\label{main}
+For every integer $N\ge2$ one has
+\begin{equation}\label{bound}
+ c G(N)\le W(N)\le C\log N
+\end{equation}
+with absolute positive constants.
+\end{theorem}
+
+We will also use the following consequence of the lower bound.
+
+\begin{corollary}\label{positive}
+For each $n\ge2$ there are a permutation $\pi$ of $\{1,\ldots,n\}$ and
+coefficients $b_j$ with $\sum_{j=1}^n|b_j|^2=1$ such that
+$$
+\left|\left\{x\in\T:\max_{1\le l\le n}
+\left|\sum_{j=1}^l b_j e(\pi(j)x)\right|>cG(n)\right\}\right|\ge\frac12.
+$$
+In particular $\max_\pi\|T_{\pi,n}\|_{L^2\to L^1}\gtrsim G(n)$.
+\end{corollary}
+
+The passage to a set of measure at least $1/2$ uses the translated copies
+of \cite[Lemma~9.1]{K}. We give the argument in Section~\ref{sec:rc}.
+The upper bound in \eqref{bound} follows from the Menshov--Rademacher inequality.
+To see this, pad the sequence with zeros to a dyadic length.
+Each initial segment is a disjoint union of at most one dyadic interval
+of each length. At a given length the square function of the corresponding
+block sums has $L^2$ norm at most $\|f\|_2$ by orthogonality. Summing over
+lengths gives the strong bound and hence the weak bound.
+
+The factor $\sqrt{\log\log(10N)}$ in \eqref{bound} leaves the order of
+$W(N)$ undetermined. We can identify the exact order for a family of
+examples on product tori. For a $D$-dimensional binary matrix built from
+independent blocks, the largest normalized weak norm of the slope
+partial sums in our construction is comparable to $D/\sqrt{\log(2D)}$.
+This holds even if we allow unequal block sizes and arbitrary integer
+translations in the auxiliary function. Theorem~\ref{model} specifies
+the family and the measure used in this assertion.
+
+Following \cite[Definition~1.1]{K}, a nondecreasing positive weight
+$w(n)$ tending to infinity is called an RC-multiplier for the
+trigonometric system if, for every permutation $\sigma$ of the positive
+integers and every coefficient sequence $(a_n)$,
+$$
+ \sum_n |a_n|^2 w(n)<\infty
+ \quad\Longrightarrow\quad
+ \sum_n a_n e(\sigma(n)x)\ \text{converges almost everywhere}.
+$$
+The exceptional set may depend on the permutation. The convention
+allowing arbitrary sequences of distinct frequencies, as in
+\cite{K2,KKL}, also includes the permutations considered here.
+Karagulyan \cite[Corollary~1.2]{K} excluded weights $w(n)=o(\log n)$.
+
+\begin{corollary}\label{rc}
+Every such RC-multiplier satisfies
+$$
+ \liminf_{n\to\infty} \frac{w(n)\log\log(10n)}{\log^2 n}>0 .
+$$
+If the lower limit is zero, there are coefficients of finite weighted
+square sum and a permutation giving divergence almost everywhere.
+\end{corollary}
+
+In particular $\log^{2-\delta}(2+n)$ fails for every $\delta>0$.
+For $\delta\ge2$ the weight no longer tends to infinity, but the same
+divergent example as for $\delta=1$ works by domination. For completeness, sufficiency of $\log^2(2+n)$ follows from the same dyadic
+maximal inequality. On $2^k\le n<2^{k+1}$ the maximal within-block increment
+from the left endpoint has squared $L^2$ norm at most
+$C(k+1)^2\sum_{2^k\le n<2^{k+1}}|a_n|^2$, which is summable in $k$.
+Thus those increments tend to zero almost everywhere. The complete block
+sums are absolutely summable almost everywhere since their $L^1$ norms sum
+to at most
+$$
+\left(\sum_{k\ge0}(k+1)^{-2}\right)^{1/2}
+\left(\sum_{k\ge0}(k+1)^2\sum_{2^k\le n<2^{k+1}}|a_n|^2\right)^{1/2}
+$$
+by orthogonality and Cauchy--Schwarz.
+
+The remaining gap from the sufficient weight $\log^2(2+n)$ is a factor of order
+$\log\log n$. We do not decide whether an $o(\log^2 n)$ weight
+suffices, a question discussed in \cite[Section~7]{KKL}.
+
+Theorem~\ref{main} also gives a lower bound of order $G(K)$ for the
+fixed-height jump inequality for $K$ frequency centers. A single jump
+suffices for this application. See Corollary~\ref{jump}.
+
+\subsection{Organization}
+Section~\ref{sec:rank} constructs the slope partial sums and the
+auxiliary factor. In Section~\ref{sec:finite} we truncate that factor
+and transfer the estimate to one variable. Section~\ref{sec:model}
+proves the upper bound for independent blocks on the product torus.
+Sections~\ref{sec:rc} and~\ref{sec:jump} treat rearrangement multipliers
+and jump inequalities, respectively.
+
+\subsection{Notation}
+We use the following conventions.
+\begin{itemize}
+\item We write $A\lesssim B$ if $A\le CB$ for an absolute constant $C$,
+and $A\sim B$ if $A\lesssim B$ and $B\lesssim A$. All logarithms are
+natural unless indicated.
+\item All tori have normalized Haar measure. Subscripts on $\PR$ and
+$\E$ indicate the variables over which we average.
+\item Dot products of Fourier indices with torus variables use ordinary
+integer coefficients. We use arithmetic over $\FF$ for binary matrices.
+\end{itemize}
+
+\section{Placing many scales at one height}\label{sec:rank}
+\subsection{Partial sums ordered by slope}
+Let $m$ be a sufficiently large integer and set
+$$
+ B=2^m,\quad q=\lceil8\log_2(m+1)\rceil,\quad D=mq .
+$$
+For positive integers $d_-\le d_+$ and $0\le t\le1$ define
+\begin{equation}\label{slope}
+ T_t(x,y)=\sum_{d=d_-}^{d_+}\frac{e(dy)}{d}\sum_{1\le n\le td}e(nx),
+ \quad L=\sum_{d=d_-}^{d_+}\frac1d .
+\end{equation}
+We take $d_-=B^2$ and $d_+=B^2 2^D$, so $L\sim D$. The lower endpoint
+determines the range of $x$ needed below. The upper endpoint gives
+$D\log 2\le L\le D\log 2+B^{-2}$ by integral comparison, while
+$\log d_+=(2m+D)\log 2\lesssim D$. Thus the harmonic sum has order
+$D$ although the number of spatial intervals used below has order $m$.
+
+Order the frequencies $(n,d)$ by increasing $n/d$, breaking ties in
+any fixed order. Each $T_t$ is a partial sum at the end of a group
+of equal slopes, allowing also the initial zero. Orthogonality gives
+$\|T_1\|_2^2=L$. For $B^{-1}\le x\le1/8$ and $1/4\le t\le3/4$ we have
+\begin{equation}\label{peak}
+ |T_t(x,-tx)|\gtrsim L/x .
+\end{equation}
+Indeed, the geometric sum gives
+$$
+ (1-e(x))T_t(x,-tx)
+ = e(x)\sum_{d=d_-}^{d_+}\frac{e(-tdx)}d
+   -\sum_{d=d_-}^{d_+}\frac{e((1-\{td\})x)}d .
+$$
+The unweighted partial sums of $e(-tdx)$ are $O(1/x)$ since
+$tx\in[x/4,3x/4]$. Partial summation bounds the first term by $C/(B^2x)$,
+uniformly in $d_+$. The arguments in the second sum lie in $[0,\pi/4]$,
+so its real part is at least $L/\sqrt 2$. Since $B^2x\ge B$ and
+$|1-e(x)|\le 2\pi x$, this proves \eqref{peak}. For each $x$ the eligible points $y=-tx$
+form an arc of length $x/2$.
+
+\subsection{An auxiliary binary form}
+Let $\mathcal I=\{(j,s):1\le j\le m,\ 1\le s\le q\}$.
+Use variables $u,v,z$ in three independent copies of $\T^D$.
+Set $b(w)=\one_{[1/2,1)}(w\bmod1)$ and
+$\epsilon(w)=(-1)^{b(w)}$. Apply $b$ componentwise to vectors.
+Let $A_0$ be block diagonal with $m$ upper bidiagonal blocks of
+size $q$, each with ones on the main diagonal and the superdiagonal.
+Independently choose integers $\nu_{j,s}$ uniformly in
+$\{0,\ldots,2^{m-j}-1\}$. Define
+\begin{equation}\label{H}
+ H_x=2^{-D}\sum_{p,r\in\FF^D}
+ (-1)^{p\cdot b(u)+r\cdot b(v)+p^{\mathsf t} A_0 r}
+ \prod_{i\in\mathcal I}\epsilon(z_i+x\nu_i p_i r_i).
+\end{equation}
+In the translations $p_i,r_i$ are read as integers zero or one.
+For fixed $x,z,\nu$, extract the common sign $\prod_i\epsilon(z_i)$.
+The new bilinear matrix is
+$$
+ A=A_0+\operatorname{diag}(c_i),\quad
+ c_i=b(z_i+x\nu_i)+b(z_i)\pmod2 .
+$$
+Each block has rank at least $q-1$, since the submatrix on the first
+$q-1$ rows and last $q-1$ columns is unit lower triangular. The
+determinant of the block is the product of its diagonal entries.
+Thus its nullity is exactly one if at least one coordinate in the block
+changes sign, and zero otherwise. The same conclusion holds for a block
+of size one, with the empty minor assigned determinant one. Let $h$ be the number of
+blocks with that property.
+
+Summation over $p$ restricts $r$ to $A r=b(u)$. The probability
+of solvability is $2^{-h}$ since $b(u)$ is uniform and the image has
+$2^{D-h}$ elements. When solvable, the remaining sign sum
+on an affine translate of the kernel is zero unless $b(v)$ annihilates
+the kernel, which has independent probability $2^{-h}$. Its absolute
+value in that case is $2^h$. In particular
+\begin{equation}\label{law}
+ \PR_{u,v}(|H_x|=2^h)=4^{-h},\quad
+ |H_x|\in\{0,2^h\},\quad \int|H_x|^2\dd u\dd v=1 .
+\end{equation}
+
+\subsection{Locating the rank}
+\begin{lemma}\label{rank}
+If $0\le k\le\lfloor m/2\rfloor$ and $2^k/B\le x<2^{k+1}/B$, then
+$$
+ \PR_{z,\nu}(|h-(k+\log_2 q)|\le C)\ge1/2
+$$
+for an absolute $C$ and all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+For a coordinate in the $j$th block let $R=2^{m-j}$.
+For a fixed shift $s$, the symmetric difference of $[1/2,1)$ and its
+translate has length $2\dist(s,\Z)$. Averaging over the random shift gives
+$$
+ \rho_j=\frac1R\sum_{\ell=0}^{R-1}
+                   2\dist(x\ell,\Z).
+$$
+For $j<m$ this is comparable to $\min(1,Rx)$.
+For $Rx\le1/2$ it equals $(R-1)x$. For $Rx>1/2$ the mean of
+$2\dist(t,\Z)$ on $[0,Rx]$ is at least $1/4$. For lengths
+between $1/2$ and one use the first half-period, and for lengths
+at least one use complete periods. The left Riemann sum differs
+from that mean by at most $2x\le4B^{-1/2}$. In particular
+$\rho_j\ge1/5$ when $j\le k$ for large $m$. The last block has
+$\rho_m=0$.
+
+Set $a_*=k+\log_2 q<m-1$. Compare the actual set of changed blocks
+with $\{j:j\le a_*\}$, whose cardinality differs from $a_*$ by less than one. For $j\le k$ the probability of no change
+is at most $\exp(-q/5)$ by independence within each block.
+For $k<j\le a_*$ it is at most $\exp(-c2^{a_*-j})$.
+For $j>a_*$ the probability of any change is at most
+$q\rho_j\lesssim 2^{a_*-j}$. Summing the three bounds gives a
+bounded expected cardinality of the symmetric difference. Indeed the three sums are
+at most
+$$
+m e^{-q/5}+\sum_{s\ge0}\exp(-c2^s)+C\sum_{s\ge0}2^{-s},
+$$
+after adjusting absolute constants for the fractional part of $a_*$.
+The first term is bounded since $q\ge8\log_2(m+1)$.
+Markov's inequality proves the lemma.
+\end{proof}
+
+For each $x$ in the lemma, \eqref{law} now gives
+\begin{equation}\label{mass}
+ \PR_{z,\nu,u,v}(|H_x|\ge c_1 B q x)\ge c_0 (B q x)^{-2}.
+\end{equation}
+Indeed on the rank event $2^h$ is comparable to $B q x$ in both
+directions. Let $\mathcal E$ consist of the points with $x$ in the
+union of the intervals of Lemma~\ref{rank}, $y$ in the arc after
+\eqref{peak}, and the event in \eqref{mass}. For large $m$ the whole
+range has $x\le1/8$. On $\mathcal E$,
+$$
+ \max_t |H_x T_t(x,y)|\ge c_2 L B q .
+$$
+Averaging the measure of this event over $\nu$ gives
+\begin{equation}\label{prob}
+ \E_\nu|\mathcal E|\gtrsim\frac1{B^2 q^2}
+       \sum_{k=0}^{\lfloor m/2\rfloor}
+        \int_{2^k/B}^{2^{k+1}/B}\frac{dx}{x}
+ \gtrsim \frac{m}{B^2 q^2}.
+\end{equation}
+For each realization of $\nu$, $|\mathcal E|$ denotes the measure in
+$(x,y,u,v,z)$. Fix a deterministic $\nu$ for which this measure is at least
+its average. We will use only this integrated lower bound for the chosen $\nu$.
+In particular \eqref{mass} need not hold for every $x$ after this choice.
+
+\section{The frequency budget}\label{sec:finite}
+\subsection{A sparse Fourier truncation}
+We must keep the frequency supports of the terms from different
+$(n,d)$ in \eqref{slope} disjoint. Expand \eqref{H} in $u,v,z$ at
+fixed $x$, with respective Fourier indices $\alpha,\beta,\gamma$.
+The function $\epsilon$ has Fourier coefficient
+$2/(\pi i\ell)$ at every odd integer $\ell$ and zero at even integers. The constant
+function has only the zero frequency. Thus whenever a coefficient
+is nonzero, the index determines
+$$
+ p_i=\one_{\{\alpha_i\ne0\}},\quad
+ r_i=\one_{\{\beta_i\ne0\}},\quad
+ \gamma_i\text{ odd}.
+$$
+In particular the coefficient is a constant times the single
+exponential
+\begin{equation}\label{single}
+ e\left(x\sum_i\gamma_i\nu_i p_i r_i\right).
+\end{equation}
+There is no other dependence on $x$ in this coefficient.
+
+Let $w(\alpha,\beta,\gamma)$ be the product of $1+|\ell|$ over
+all $3D$ coordinates of the combined index. Retain only indices
+with $w\le\exp(C_3D)$, giving a finite trigonometric polynomial
+$\widetilde H_x$. For every $x$, the squared moduli of the original
+coefficients form a probability distribution by \eqref{law}.
+One samples it by first choosing $p,r$ independently and uniformly,
+then choosing each coordinate independently according to the squared
+Fourier coefficients of either $1$ or $\epsilon$ as indicated by
+$p,r$. This follows from the disjoint auxiliary supports and
+\eqref{single}. For an $\epsilon$ coordinate the moment of $(1+|\ell|)^{1/2}$ is bounded by
+$$
+\frac{8\sqrt2}{\pi^2}\sum_{\ell\ge1}\ell^{-3/2}
+\le\frac{24\sqrt2}{\pi^2}<4.
+$$
+For a constant coordinate the moment is one. Conditioning first on $p,r$
+therefore gives $\E w^{1/2}\le4^{3D}$. Choose $C_3=12$. By Markov's
+inequality the discarded mass is at most $e^{-6D}4^{3D}<e^{-D}$, so
+Parseval gives
+\begin{equation}\label{tail}
+ \sup_x\int |H_x-\widetilde H_x|^2\dd u\dd v\dd z\le e^{-D}.
+\end{equation}
+The number of retained terms is at most
+$$
+ e^{2C_3D}\left(\sum_{\ell\in\Z}(1+|\ell|)^{-2}\right)^{3D}
+ \le e^{C_5 D},\quad C_5=27,
+$$
+since the parenthesis equals $\pi^2/3-1<e$.
+Each auxiliary coordinate has modulus at most $e^{C_3D}$,
+and the extra frequency in $x$ is bounded by $D B e^{C_3D}$.
+
+For fixed $x$ the measure on the auxiliary torus where the
+truncation error exceeds $c_1 B q x/2$ is bounded by
+$4e^{-D}/(c_1 B q x)^2$. Integrating over the same $x$ intervals
+and $y$ arcs as in \eqref{prob} loses at most
+$C e^{-D}m/(Bq)^2$ from the event fixed there.
+Thus for some absolute $c>0$,
+\begin{equation}\label{good}
+ \left|\left\{\max_t|\widetilde H_x T_t|>c L B q\right\}\right|
+ \gtrsim \frac{m}{B^2 q^2}.
+\end{equation}
+This step uses only the integrated measure after selecting $\nu$.
+
+The supports of $e(nx+dy)\widetilde H_x$ for different pairs
+$(n,d)$ are disjoint. Equality of full frequencies first forces the
+same auxiliary indices and hence the same shift in \eqref{single}.
+Equality in $x,y$ then forces the same pair. We can order the terms
+of $\widetilde H_x T_1$ by slope, with each group end realizing a
+partial sum of this single expansion. By orthogonal projection in
+the auxiliary variables, \eqref{law} and \eqref{tail} give
+\begin{equation}\label{norm}
+ (1-e^{-D})L\le\|\widetilde H_x T_1\|_2^2\le L.
+\end{equation}
+The number of terms is at most $d_+^2 e^{C_5D}$, and every coordinate
+is bounded by $e^{C_6D}$. For example, since $m\le D$, one has
+$d_+^2e^{C_5D}\le e^{32D}$ and
+$d_++D B e^{12D}\le e^{14D}$ for $D\ge2$. We may take $C_6=14$.
+The bound on the $x$ coordinate uses the size restriction on $\nu$,
+whereas \eqref{tail} holds for all integer translations.
+
+\subsection{Restriction to a translated line}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\Lambda\subset\Z^{3D+2}$ be the full frequency set just obtained.
+Choose an integer vector $v_0$ with coordinates between one and
+$1+|\Lambda|^2$ such that $\ell\mapsto v_0\cdot\ell$ is injective
+on $\Lambda$. For independent uniform choices each pair collides
+with probability at most $(1+|\Lambda|^2)^{-1}$, by fixing all
+but one coordinate. Summing over the fewer than $|\Lambda|^2/2$ pairs gives failure
+probability below $1/2$.
+
+Restrict all the partial sums to $w_0+t'v_0$ modulo one.
+Averaging the measure in $t'\in\T$ over translations $w_0$ gives the
+original event measure by Fubini. Choose one translation preserving
+the lower bound in \eqref{good}. A term of frequency $\ell$ becomes a term of frequency $v_0\cdot\ell$
+whose coefficient is multiplied by $e(w_0\cdot\ell)$. Injectivity preserves the
+squared coefficient norm, and every slope endpoint still gives a partial sum. A common integer modulation moves the
+frequencies into $\{1,\ldots,N_m\}$ with
+$$
+ N_m\le 1+2(3D+2)(1+|\Lambda|^2)e^{C_6D}\le\exp(C_7 D).
+$$
+Include any missing frequencies with zero coefficients. Thus there
+is a permutation for which after normalization the maximal sum
+exceeds a level $\lambda_m\gtrsim\sqrt L Bq$ on a set of measure
+$p_m\gtrsim m/(Bq)^2$, by \eqref{good} and \eqref{norm}. Hence
+\begin{equation}\label{gain}
+ \lambda_m^2p_m\gtrsim Lm\sim Dm\sim\frac{D^2}{\log(2D)} .
+\end{equation}
+For sufficiently large $N$ choose
+$m=\lfloor c_*\log N/\log\log(10N)\rfloor$. Then
+$$
+\frac{D}{\log N}
+=\frac{m\lceil8\log_2(m+1)\rceil}{\log N}\longrightarrow
+\frac{8c_*}{\log 2}.
+$$
+Choose $0<c_*<(\log 2)/(8C_7)$. Thus $D\sim\log N$,
+$N_m\le N$ for all sufficiently large $N$, and
+$\sqrt{Dm}\sim G(N)$. Pad with zero coefficients. A single frequency
+suffices for the bounded remaining values of $N$.
+\end{proof}
+
+\begin{remark}\label{cost}
+The truncation used here already requires $\log N_m\gtrsim D$ for
+injective transfer. Indeed, for every $i$ allow $\alpha_i,\beta_i$ to
+take the three values $0,1,-1$ and $\gamma_i$ the two values $1,-1$.
+All $18^D$ auxiliary coefficients are nonzero, and the weight of each
+is at most $2^{3D}\le e^{C_3D}$.
+\end{remark}
+
+\section{An upper bound for independent blocks}\label{sec:model}
+\subsection{The family of partial sums}
+Fix an integer $D\ge2$. In \eqref{H} allow any partition
+$q_1+\cdots+q_M=D$ into positive integers. The $j$th block of $A_0$
+is upper bidiagonal of size $q_j$ with ones on the two diagonals as
+before. Write $\mathcal I=\{(j,s):1\le j\le M,\ 1\le s\le q_j\}$.
+Choose any fixed integers $\nu_{j,s}$. All coordinates of
+$\omega=(u,v,z)$ remain independent and uniform. In particular,
+conditional on $x$, the events that the individual blocks lose rank
+are independent. The distribution \eqref{law} and the truncation
+estimate \eqref{tail} hold without change, with the cutoff
+$w\le e^{12D}$ fixed throughout this section.
+
+Use $T_t$ and $L$ from \eqref{slope}, now allowing
+$1\le d_-\le d_+\le 2^{3D}$ with $L\ge1$. For $F_x=H_x$ or
+$F_x=\widetilde H_x$, let
+$$
+ \mathcal M(F,T)=
+ \frac{\|\max_{0\le t\le1}|F_x T_t(x,y)|\|_{2,\infty}}
+      {\|F_x T_1(x,y)\|_2}.
+$$
+Both norms are taken on $\T^{3D+2}$ with variables $(x,y,\omega)$.
+
+\begin{theorem}\label{model}
+For each of the two choices of $F_x$,
+$$
+ \sup\mathcal M(F,T)\sim \frac{D}{\sqrt{\log(2D)}} .
+$$
+The supremum runs over the partitions of $D$, the integer vectors
+$\nu$ and the intervals $[d_-,d_+]$ specified above.
+\end{theorem}
+
+By Remark~\ref{cost} the factor $D$ in this estimate is comparable to
+$\log N_m$ for the construction of Section~\ref{sec:finite}. The
+theorem concerns the partial sums at the ends of groups of equal
+slopes on the product torus. Restriction to a particular translated
+line may change their distribution. Thus the upper bound in
+Theorem~\ref{model} gives no corresponding upper bound for $W(N)$.
+
+\subsection{The distribution of the nullity}
+A single weak threshold tests different values of the nullity $h$ on
+different intervals in $x$. We first bound the sum of the largest
+interval averages of the individual probabilities $\PR_z(h=r)$.
+For an interval $I$ write $\E_I$ and $\PR_I$ for expectation and
+probability with respect to normalized Lebesgue measure on $I$.
+
+\begin{lemma}\label{atoms}
+With the preceding choices of block sizes and translations, set
+$$
+ b_r=\sup_{a>0}\E_{[a,2a]}\PR_z(h=r),\quad 0\le r\le D,
+$$
+where the dependence on $x$ is extended periodically to $\R$. Then
+$$
+ \sum_{r=0}^D b_r\lesssim \frac{D}{\log(2D)} .
+$$
+\end{lemma}
+\begin{proof}
+For fixed $x$ the probability that block $j$ keeps full rank is
+$$
+ p_j(x)=\prod_{s=1}^{q_j} g_{\nu_{j,s}}(x),
+ \quad g_\nu(x)=1-2\dist(\nu x,\Z).
+$$
+For every $I=[a,2a]$ with $a>0$ and every integer $\nu$,
+$\E_I g_\nu^{-1/2}\le C$. In fact, if $|\nu|a\le1/8$ then
+$g_\nu\ge1/2$ on $I$. Otherwise the substitution $t=|\nu|x$ gives
+the average of the periodic function $(1-2\dist(t,\Z))^{-1/2}$
+over an interval of length at least $1/8$. Such averages are bounded
+by a constant times the integral over a period, which is finite.
+H\"older's inequality and Markov's inequality now give
+\begin{equation}\label{smallp}
+ \E_I p_j^{-1/(2q_j)}\le C,
+ \quad
+ \PR_I(p_j<D^{-1/4})\le C\exp\left(-\frac{\log D}{8q_j}\right).
+\end{equation}
+
+Reorder the blocks so that $q_1\ge\cdots\ge q_M$. Then $q_j\le D/j$.
+Write $A_D=D/\log D$ and let $\mathcal B(x)=\{j:p_j(x)<D^{-1/4}\}$.
+If $r\ge A_D$ and $|\mathcal B(x)|>r/4$, at least $r/8$ of its
+indices are greater than $r/8$. By \eqref{smallp},
+\begin{equation}\label{few}
+ \PR_I(|\mathcal B(x)|>r/4)
+ \le \frac{8C}{r}\sum_{j>r/8}e^{-j/(8A_D)}
+ \lesssim e^{-c r/A_D}.
+\end{equation}
+Indeed the sum is at most
+$e^{-r/(64A_D)}(1-e^{-1/(8A_D)})^{-1}\lesssim A_De^{-r/(64A_D)}$,
+and $A_D\le r$. This argument does not require independence with respect to $x$.
+
+Fix $x$ outside the event in \eqref{few}. The conditional mean and
+variance of $h$ are
+$$
+ \mu=\sum_j(1-p_j),\quad V=\sum_j p_j(1-p_j).
+$$
+If $\mu<r/2$, Chebyshev's inequality and $V\le\mu$ give
+$\PR_z(h=r)\le 2/r$. If $\mu\ge r/2$, then
+$$
+ V\ge D^{-1/4}\sum_{j\notin\mathcal B(x)}(1-p_j)
+ \ge D^{-1/4}r/4 .
+$$
+In the latter case Fourier inversion for the integer-valued sum
+of independent Bernoulli variables gives
+$$
+ \begin{aligned}
+ \PR_z(h=r)
+ &\le\int_{-1/2}^{1/2}\prod_j|p_j+(1-p_j)e(t)|\dd t\\
+ &\le\int_{-1/2}^{1/2}\exp(-2V\sin^2(\pi t))\dd t
+ \lesssim V^{-1/2}.
+ \end{aligned}
+$$
+Indeed, the squared modulus of the $j$th factor is
+$1-4p_j(1-p_j)\sin^2(\pi t)$, and $|\sin(\pi t)|\ge2|t|$ on the
+interval of integration. Averaging in $x$ and applying \eqref{few}
+yields
+$$
+ b_r\lesssim e^{-c r/A_D}+r^{-1}+D^{1/8}r^{-1/2}
+ \quad(r\ge A_D).
+$$
+For $r<A_D$ use $b_r\le1$. Summing gives a bound of order at most
+$A_D+\log D+D^{5/8}\lesssim A_D$, as desired.
+\end{proof}
+
+\begin{proposition}\label{fiber}
+Uniformly over the block sizes and the translations,
+\begin{equation}\label{fiberbound}
+ \sup_{\lambda>0}\lambda^2
+ \int_0^{1/8} x\,\PR_\omega(|H_x|>\lambda x)\dd x
+ \lesssim \frac{D}{\log(2D)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $\lambda>0$ and set $a_r=\min(1/8,2^r/\lambda)$. By \eqref{law}
+the expression under the supremum equals
+$$
+ \sum_{r=0}^D\lambda^2 4^{-r}
+      \int_0^{a_r}x\,\PR_z(h=r)\dd x .
+$$
+On $[2^{-\ell-1}a_r,2^{-\ell}a_r]$ the integral is bounded by
+$4^{-\ell}a_r^2 b_r$. Sum over $\ell\ge0$ and use
+$\lambda^2 4^{-r}a_r^2\le1$. Lemma~\ref{atoms} bounds the resulting
+sum by $CD/\log(2D)$.
+\end{proof}
+
+\subsection{The estimate on the product torus}
+\begin{proof}[Proof of Theorem~\ref{model}]
+We first prove the upper bound for $H_x$. Represent both $x$ and $y$
+in $[-1/2,1/2)$. For $0<|x|\le1/8$ and $|y|\le2|x|$, the geometric
+sum in \eqref{slope} gives $\max_t|T_t|\lesssim L/|x|$. For each
+$x$ in this range the $y$-interval has length $4|x|$, and the
+distribution of $|H_x|$ is even in $x$ by the formula for $p_j$.
+Thus Proposition~\ref{fiber}, with the threshold divided by a constant
+multiple of $L$ in \eqref{fiberbound}, bounds the squared weak norm of
+$\max_t|H_x T_t|$ on this region by $CL^2D/\log(2D)$.
+
+When $|x|\ge1/8$, we have $\max_t|T_t|\lesssim L$. It remains to
+consider $0<|x|<1/8$ and $|y|>2|x|$. Write
+$P(y)=\sum_{d=d_-}^{d_+}e(dy)/d$. The bound
+$|e(-\{td\}x)-1|\lesssim |x|$ in the geometric sum gives
+$$
+ T_t(x,y)=\frac{e(x)}{1-e(x)}(P(y)-P(y+tx))+O(L).
+$$
+Along the segment from $y$ to $y+tx$, every point $s$ has distance
+at least $|y|/2$ from $\Z$. Consequently
+$$
+ |P'(s)|=2\pi\left|\sum_{d=d_-}^{d_+}e(ds)\right|
+ \lesssim \min(d_+,|y|^{-1}).
+$$
+Since $\E_\omega |H_x|^2=1$, the squared strong norm over the two
+remaining regions is at most
+$$
+ C L^2+C\int_0^{1/2} y\min(d_+^2,y^{-2})\dd y
+ \lesssim L^2+1+\log d_+ .
+$$
+For the integral we used that the $x$-section at fixed $y$ has length
+at most $|y|$ and split at $1/d_+$ if this point lies in the interval.
+Adding the distribution estimates on the disjoint regions and dividing by
+$\|H_xT_1\|_2^2=L$ gives
+$$
+\mathcal M(H,T)^2
+\lesssim \frac{LD}{\log(2D)}+L+\frac{1+\log d_+}{L}
+\lesssim \frac{D^2}{\log(2D)}
+$$
+since $1\le L\lesssim D$ and $\log d_+\lesssim D$.
+
+To pass to $\widetilde H_x$, apply the Menshov--Rademacher
+inequality to the at most $d_+^2$ frequencies of \eqref{slope}. Since
+$T_t$ depends only on $x,y$, \eqref{tail} gives
+$$
+ \|\max_t|(H_x-\widetilde H_x)T_t|\|_2^2
+ \le e^{-D}\|\max_t|T_t|\|_2^2
+ \lesssim e^{-D}(1+\log d_+)^2 L\lesssim L.
+$$
+The weak bound follows by splitting the threshold in half and using
+\eqref{norm}.
+
+For the lower bound first suppose $D=mq$ as in Section~\ref{sec:rank}.
+The interval $[B^2,B^2 2^D]$ is admissible since $m\le D$.
+The event in \eqref{prob} for the chosen $\nu$ and the estimate
+\eqref{good} give the desired bound for both choices of $F_x$,
+by the computation in \eqref{gain} before restriction to a line.
+For general large $D$, choose the largest $m$ such that
+$D'=m\lceil8\log_2(m+1)\rceil\le D$. Then $D'\sim D$, since the
+ratio of successive such integers tends to one. Use the construction
+for $D'$, including its interval of $d$'s, and append $D-D'$ blocks
+of size one with translation zero. These blocks keep full rank,
+so \eqref{law} gives exactly the same distribution of $|H_x|$ at
+each $x$. The error estimate just proved, with the full dimension
+$D$, transfers the lower bound to the truncated factor as well.
+Indeed, if $A$ denotes the chosen height and $p$ its strict superlevel measure,
+then $A^2p\gtrsim L(D')^2/\log(2D')$. Chebyshev's inequality bounds the loss
+at threshold $A/2$ by $CL/A^2=o(p)$ as $D'\to\infty$. For bounded $D$ take $d_-=d_+=1$ and zero
+translations. Then $|H_x|=1$ and the measure of
+$\{|\widetilde H_x|\le1/2\}$ is at most $4e^{-D}\le4e^{-2}<1$
+by \eqref{tail}. Thus both examples give a positive absolute lower bound
+on this finite range after decreasing the constant.
+\end{proof}
+
+\begin{remark}
+A partial sum ending between complete packets $(n,d)$ of the same
+slope differs from the preceding group endpoint by at most $L|F_x|$,
+since for each $d$ there is at most one $n$ of that slope. This
+does not change the order in Theorem~\ref{model}. For the truncated
+example of Section~\ref{sec:finite}, one can also order the auxiliary
+frequencies in the same way within every packet. The maximum additional
+error from a partial packet is then bounded by $B^{-2}$ times the
+maximal partial sum of $\widetilde H_x$ in this order. Its $L^2$
+norm is $O(B^{-2}D)$ by the Menshov--Rademacher inequality and the
+bound $e^{C_5D}$ on the number of terms.
+\end{remark}
+
+\section{Large values and rearrangement multipliers}\label{sec:rc}
+\subsection{A lower bound on half the circle}
+
+\begin{proof}[Proof of Corollary~\ref{positive}]
+For large $n$, let $N=\lfloor n^{1/3}\rfloor$. Then
+$G(N)/G(n)\to1/3$ since $\log N/\log n\to1/3$ and
+$\log\log(10N)/\log\log(10n)\to1$. By Theorem~\ref{main} there are
+coefficients $a_j$ with $\sum_{j=1}^N|a_j|^2=1$, a permutation $\sigma$ and a level
+$\alpha>0$ such that
+$$
+p=\left|\left\{x:\max_{l\le N}\left|
+\sum_{j=1}^l a_j e(\sigma(j)x)\right|>\alpha\right\}\right|,\quad
+\alpha^2p\gtrsim G(N)^2 .
+$$
+Here we first take a unit vector giving at least half the operator norm
+and then a level giving at least half the supremum for this vector.
+Cauchy--Schwarz gives $\alpha\le\sqrt N$, hence $p\gtrsim G(N)^2/N$.
+With $R=\lceil1/p\rceil$ we have
+$RN\le2N/p\lesssim N^2/G(N)^2=o(n)$, so $RN\le n$ for large $n$.
+
+Following \cite[Lemma~9.1]{K}, use $R$ disjoint intervals of $N$ consecutive
+frequencies. Choose independent uniform translations $\tau_s$ on $\T$ for
+$0\le s<R$, and set
+$$
+\pi(sN+j)=sN+\sigma(j),\quad
+b_{sN+j}=R^{-1/2}a_j e(\sigma(j)\tau_s),\quad 1\le j\le N .
+$$
+Complete the permutation by the unused frequencies with zero coefficients.
+The total squared coefficient norm is one. The increment from the start of
+block $s$ to its $l$th term is
+$$
+R^{-1/2}e(sNx)\sum_{j=1}^l a_j e(\sigma(j)(x+\tau_s)).
+$$
+At each fixed $x$, the probability that some such increment has modulus
+larger than $\alpha/\sqrt R$ is $1-(1-p)^R\ge1-e^{-1}$.
+At least one of the two global partial sums defining that increment then
+has modulus larger than $\alpha/(2\sqrt R)$, where the empty sum is zero.
+Fubini gives a single choice of all the translations for which this happens
+on at least half the circle. Since
+$$
+\frac{\alpha}{2\sqrt R}\ge\frac{\alpha\sqrt p}{2\sqrt2}
+\gtrsim G(N)\gtrsim G(n),
+$$
+this proves the assertion for large $n$. A single nonzero coefficient covers
+the remaining finite range. Integration gives the $L^1$ lower bound.
+\end{proof}
+
+\subsection{A single divergent series}
+
+\begin{proof}[Proof of Corollary~\ref{rc}]
+Suppose that $\liminf_{n\to\infty}w(n)/G(n)^2=0$.
+Starting with $m_0=0$, choose $n_k$ successively so large that
+$$
+n_k\ge 4(m_{k-1}+2),\quad
+w(n_k)\le 2^{-k}G(n_k)^2 .
+$$
+Let $l_k=\lfloor n_k/4\rfloor$ and $m_k=m_{k-1}+l_k$.
+Thus $2m_k+1\le n_k$, and $G(l_k)/G(n_k)\to1$.
+Apply Corollary~\ref{positive} at length $l_k$, with permutation $\pi_k$,
+coefficients satisfying $\sum_{j=1}^{l_k}|b_{k,j}|^2=1$ and level $\beta_k=cG(l_k)$
+on a set of measure at least $1/2$.
+
+On the consecutive block $m_{k-1}<n\le m_k$ use
+$$
+\sigma(m_{k-1}+j)=m_{k-1}+\pi_k(j),\quad
+a_{m_{k-1}+j}=\beta_k^{-1} b_{k,j}e(\pi_k(j)\tau_k),
+$$
+where $\tau_k$ are independent uniform translations. The blocks exhaust
+the positive integers and $\sigma$ maps each block onto itself. Monotonicity
+gives
+$$
+\sum_{m_{k-1}<n\le m_k}|a_n|^2w(n)
+\le w(n_k)\beta_k^{-2}\lesssim 2^{-k}.
+$$
+The same bound holds with $w(\sigma(n))$ in place of $w(n)$.
+
+At each $x$ the probability of an increment of modulus greater than one
+from the start of block $k$ is at least $1/2$, as the common modulation
+has modulus one. These events are independent in $k$ at fixed $x$.
+By the second Borel--Cantelli lemma and Fubini one can fix all translations
+so that the Cauchy criterion fails almost everywhere. For a two-sided
+enumeration insert zero frequency once and one negative frequency after
+each positive one, all with zero coefficient. The allowance $2m_k+1\le n_k$
+preserves the weighted estimate.
+\end{proof}
+
+\section{A fixed-height jump lower bound}\label{sec:jump}
+For a finite set $\Theta$ of $K$ frequencies let $P_j$ be Fourier
+projection onto the $2^{-j}$ neighborhood of $\Theta$. On $\R$ use
+$\Theta\subset\R$ and all $j\in\Z$. On $\Z$ use $\Theta\subset\T$,
+circular distance and $j\ge1$. For a scalar sequence $Y$ let
+$N_\lambda(Y)$ be the supremum of $m$ for which there are
+$j_0<\cdots<j_m$ with $|Y_{j_i}-Y_{j_{i-1}}|>\lambda$ at each step.
+In each setting let $J(K)$ be the least constant uniform in the
+centers such that
+$$
+ \sup_{\lambda>0}\|\lambda\sqrt{N_\lambda(P_j f)}\|_2
+ \le J(K)\|f\|_2 .
+$$
+The supremum is outside the norm. We use the Fourier transform with phase
+$e(-x\xi)$ and the corresponding Fourier series convention on $\Z$.
+Bourgain \cite[p.~18, after (4.3)]{B}
+asked about frequency dependence in the strong maximal estimate.
+The Bourgain problems project \cite{P} reports a sharp logarithmic
+strong estimate and describes a transfer using rearranged partial
+sums. The project also reports an $O(\log K)$ bound for jump counts.
+Our lower bound uses one jump, by the frequency separation method of
+\cite{BKO}. We include the argument, which is independent of the upper bounds.
+
+\begin{corollary}\label{jump}
+In both settings and for every $K\ge2$,
+$$
+ J(K)\gtrsim G(K)=\frac{\log K}{\sqrt{\log\log(10K)}} .
+$$
+On the line the centers can be taken at pairwise distance at least
+one and the radii at most $1/32$.
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{positive} choose coefficients $a_k$ with $\sum_{k=1}^K |a_k|^2=1$,
+a permutation $\sigma$ and $\alpha=cG(K)$ such that the maximal
+sum $H(x)=\max_{b\le K}|\sum_{k=1}^b a_k e(\sigma(k)x)|$
+satisfies $p=|\{H>\alpha\}|\ge1/2$.
+Set
+$$
+ r_k=2^{k-K-5},\quad \theta_k=2\sigma(k)+3r_k/4.
+$$
+Choose a bandlimited Schwartz function $w_0$ on $\R$ of unit $L^2$ norm
+with $|w_0|\ge c>0$ on $[0,1]$. This is possible by dilating a fixed
+bandlimited Schwartz function nonzero at the origin and normalizing it.
+For an integer $R$ large enough the function $w(x)=R^{-1/2}w_0(x/R)$
+has Fourier support in $[-r_1/8,r_1/8]$. Use
+$$
+ f(x)=w(x)\sum_k a_k e(2\sigma(k)x).
+$$
+Its norm is one by disjointness of the translated Fourier supports.
+The centers have pairwise distance at least $2-3/128>1$.
+The $k$th packet has distance
+between $5r_k/8$ and $7r_k/8$ from its center and is far from all
+other centers. Since $5r_{b+1}/8=5r_b/4>r_b$ for $b<K$, projection
+at radius $r_b$ retains exactly the terms $k\le b$. Projection at
+radius $r_1/2$ is zero.
+On a set of measure $R p$ in $[0,R]$ there is a jump exceeding
+$c\alpha/\sqrt R$, by considering $H(2x)$. Although the radii decrease with the index $j$, the zero projection comes
+last and gives the second endpoint of the jump in every case.
+
+On $\Z$ divide centers and radii by a power of two $M>8K$.
+Replace $w$ by the samples of $(MR)^{-1/2}w_0(x/(MR))$ and the
+carrier frequencies by $2\sigma(k)/M$. The unmodulated spectrum
+is supported in $[-r_1/(8M),r_1/(8M)]$. All the translated supports and centers
+lie in $(0,1/2)$ with mutual distances between packets larger than $1/M$.
+For a function with spectrum in $(-1/2,1/2)$ its samples at integers are
+the Fourier coefficients, up to index reversal, of that spectrum on the
+unit interval. Parseval thus gives norm one for the sampled sum, and the
+same dyadic projections, with indices shifted by $\log_2 M$, select exactly
+the same initial segments. No interval used in this selection wraps around zero.
+On $0\le n<MR$ the relevant fraction is the proportion of the
+grid $2n/M\bmod1$ in $\{H>\alpha\}$. Each of the $M/2$ equally spaced
+points occurs $2R$ times. The open set $\{H>\alpha\}$ contains a finite disjoint union of arcs of measure
+arbitrarily close to $p$. The grid proportions converge to the length of this
+finite union, so the lower limit of the original proportions is at least $p$. Thus for sufficiently large
+$M$ at least $MRp/2$ samples give a jump exceeding
+$c\alpha/\sqrt{MR}$. In both cases the squared jump constant is at
+least a fixed multiple of $\alpha^2p$.
+\end{proof}
+
+\medskip
+\noindent\textbf{AI disclosure.} Codex assisted in developing, checking and writing
+the arguments in this research draft. The author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{B} J. Bourgain, Pointwise ergodic theorems for arithmetic
+sets, Inst. Hautes \'Etudes Sci. Publ. Math. {\bf 69} (1989), 5--45.
+
+\vspace{-0.3cm}
+\bibitem{BKO} J. Bourgain, S. Kostyukovsky and A. Olevskii,
+A remark on a maximal operator for Fourier multipliers,
+Real Anal. Exchange {\bf 26} (2000/01), no. 2, 901--904.
+
+\vspace{-0.3cm}
+\bibitem{P} P. Ivanisvili (curator), Bourgain's multi-frequency lemma:
+sharp $K$-dependence,
+\href{https://github.com/paatai/bourgain-problems/blob/8769f2da105912f082b8c2f320897a86ef81c0b0/problems/p083-bourgain-s-multi-frequency-lemma-sharp-k-depende/problem.pdf}{Bourgain problems project, P083}, problem sheet (6 December 2026).
+
+\vspace{-0.3cm}
+\bibitem{KKL} A. Kamont, G.~A. Karagulyan and M.~T. Lacey,
+On maximal Fourier multipliers over dyadic blocks,
+arXiv: 2612.22207v1 (2026).
+
+\vspace{-0.3cm}
+\bibitem{K} G.~A. Karagulyan, On Weyl multipliers of the rearranged
+trigonometric system, Sb. Math. {\bf 211} (2020), no.~12, 1704--1736.
+
+\vspace{-0.3cm}
+\bibitem{K2} G.~A. Karagulyan, On UC-multipliers for multiple
+trigonometric systems, Reports of NAS RA {\bf 126} (2026), no.~1,
+Paper No.~9, 13 pp.
+
+\vspace{-0.3cm}
+\bibitem{Wang} Z. Wang, Rearranged exponential sums and the multi-frequency Carleson operator,
+Zenodo, record \href{https://zenodo.org/records/25514892}{25514892} (2026), 21 pp.
+\end{thebibliography}
+\end{document}

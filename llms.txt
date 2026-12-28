@@ -1,0 +1,16 @@
+# A weak-type lower bound for rearranged Fourier sums
+
+> For some rearrangement of the first N positive frequencies, a unit L² polynomial has maximal partial sum exceeding c log N / √(log log(10N)) on at least half of the circle.
+
+Ziming Wang · Preprint · 28 Dec 2026
+
+## Paper
+
+- [Paper website](https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/)
+- [Full text PDF](https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/main.pdf)
+- [LaTeX source](https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/main.tex)
+- [BibTeX](https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/citation.bib)
+- [Citation file](https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/CITATION.cff)
+- [DOI 10.5281/zenodo.25711297](https://doi.org/10.5281/zenodo.25711297)
+- [Research summary](https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/paper.md)
+- [Repository](https://github.com/wzm924/weak-type-lower-bound-rearranged-fourier-sums)

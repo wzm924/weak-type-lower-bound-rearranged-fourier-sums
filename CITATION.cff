@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below."
+title: "A weak-type lower bound for rearranged Fourier sums"
+authors:
+  - given-names: "Ziming"
+    family-names: "Wang"
+    affiliation: "Beijing University of Posts and Telecommunications"
+    orcid: "https://orcid.org/0009-0006-0071-3395"
+url: "https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/"
+date-released: 2026-12-28
+preferred-citation:
+  type: unpublished
+  title: "A weak-type lower bound for rearranged Fourier sums"
+  authors:
+    - given-names: "Ziming"
+      family-names: "Wang"
+      affiliation: "Beijing University of Posts and Telecommunications"
+      orcid: "https://orcid.org/0009-0006-0071-3395"
+  year: 2026
+  doi: "10.5281/zenodo.25711297"
+  url: "https://wzm924.github.io/weak-type-lower-bound-rearranged-fourier-sums/"
+  notes: "Preprint. 28 Dec 2026"
